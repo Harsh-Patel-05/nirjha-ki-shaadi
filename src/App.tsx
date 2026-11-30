@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Blessings } from './components/Blessings'
 import { Countdown } from './components/Countdown'
 import { Couple } from './components/Couple'
@@ -16,18 +16,17 @@ export default function App() {
   const [ready, setReady] = useState(false)
   const { muted, start, toggleMute } = useWeddingMusic()
 
+  const onOpen = useCallback(() => {
+    void start()
+  }, [start])
+
   const onReady = useCallback(() => {
     setReady(true)
   }, [])
 
-  useEffect(() => {
-    if (!ready) return
-    void start()
-  }, [ready, start])
-
   return (
     <>
-      <Preloader onComplete={onReady} />
+      <Preloader onComplete={onReady} onOpen={onOpen} />
       <SmoothScroll enabled={ready}>
         <a className="skip-link" href="#introduction">
           Skip to content

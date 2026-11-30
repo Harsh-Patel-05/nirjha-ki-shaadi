@@ -1,0 +1,49 @@
+.diya-glow {
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.diya-glow__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgba(232, 184, 74, 0.35));
+}
+
+.diya-glow__flame {
+  transform-origin: 32px 34px;
+  animation: flame-flicker 1.6s ease-in-out infinite;
+}
+
+.diya-glow__flame-inner {
+  transform-origin: 32px 30px;
+  animation: flame-flicker 1.2s ease-in-out infinite reverse;
+}
+
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) translateY(0);
+    opacity: 1;
+  }
+  40% {
+    transform: scaleY(1.08) scaleX(0.92) translateY(-1px);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scaleY(0.94) scaleX(1.06) translateY(1px);
+    opacity: 1;
+  }
+}
+
+.diya-glow--static .diya-glow__flame,
+.diya-glow--static .diya-glow__flame-inner {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diya-glow__flame,
+  .diya-glow__flame-inner {
+    animation: none;
+  }
+}

@@ -1,0 +1,35 @@
+.gold-particles {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.gold-particles__dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e5cd91 0%, #c6a15b 70%, transparent 100%);
+  animation-name: gold-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes gold-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8) translateY(0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25) translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-particles {
+    display: none;
+  }
+}

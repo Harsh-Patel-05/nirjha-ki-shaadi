@@ -1,0 +1,49 @@
+.flower-petals {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.flower-petals__petal {
+  position: absolute;
+  top: -40px;
+  border-radius: 60% 40% 60% 40%;
+  background: linear-gradient(
+    135deg,
+    #d9a9a5 0%,
+    #c6a15b 45%,
+    #e5cd91 100%
+  );
+  box-shadow: 0 0 6px rgba(198, 161, 91, 0.25);
+  transform: rotate(var(--start-rotate, 0deg));
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(var(--start-rotate, 0deg));
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), 110vh, 0)
+      rotate(calc(var(--start-rotate, 0deg) + 360deg));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-petals {
+    display: none;
+  }
+}

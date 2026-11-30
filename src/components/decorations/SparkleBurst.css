@@ -1,0 +1,35 @@
+.sparkle-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.sparkle-burst__dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e5cd91 0%, #c6a15b 70%, transparent 100%);
+  transform: rotate(var(--angle)) translateY(calc(var(--dist) * -1));
+  animation: sparkle-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes sparkle-pulse {
+  0%,
+  100% {
+    opacity: 0.15;
+    scale: 0.6;
+  }
+  50% {
+    opacity: 0.95;
+    scale: 1.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle-burst {
+    display: none;
+  }
+}

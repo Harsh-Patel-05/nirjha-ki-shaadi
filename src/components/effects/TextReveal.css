@@ -1,0 +1,24 @@
+.text-reveal {
+  perspective: 600px;
+}
+
+.text-reveal__mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.text-reveal__word {
+  display: inline-block;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-reveal__word {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

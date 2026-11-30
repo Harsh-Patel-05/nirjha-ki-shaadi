@@ -1,0 +1,45 @@
+.site-footer {
+  padding: 2.5rem 1.5rem 3rem;
+  text-align: center;
+  background: var(--burgundy);
+  color: var(--gold-soft);
+}
+
+.site-footer__ornament {
+  width: min(220px, 70%);
+  height: 24px;
+  margin: 0 auto 1.25rem;
+  opacity: 0.85;
+}
+
+.site-footer__love {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.site-footer__names {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin-bottom: 0.65rem;
+}
+
+.site-footer__meta {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  opacity: 0.75;
+}
+
+.site-footer__meta span {
+  margin: 0 0.5rem;
+  opacity: 0.5;
+}

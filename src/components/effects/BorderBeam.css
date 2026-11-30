@@ -1,0 +1,67 @@
+.border-beam {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.border-beam::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--beam-size, 80px);
+  height: var(--beam-size, 80px);
+  translate: -50% -50%;
+  background: linear-gradient(
+    to left,
+    var(--beam-from, #e5cd91),
+    var(--beam-to, #641b2e),
+    transparent
+  );
+  offset-path: rect(0 auto auto 0 round 0px);
+  animation: border-beam-travel var(--beam-duration, 8s) linear infinite;
+  animation-delay: var(--beam-delay, 0s);
+  opacity: 0.85;
+}
+
+@keyframes border-beam-travel {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@supports not (offset-path: rect(0 auto auto 0 round 0px)) {
+  .border-beam::after {
+    animation: border-beam-fallback var(--beam-duration, 8s) linear infinite;
+    width: 40%;
+    height: 2px;
+    top: 0;
+    left: 0;
+    translate: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--beam-from, #e5cd91),
+      var(--beam-to, #641b2e),
+      transparent
+    );
+  }
+
+  @keyframes border-beam-fallback {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(350%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam::after {
+    animation: none;
+    opacity: 0;
+  }
+}

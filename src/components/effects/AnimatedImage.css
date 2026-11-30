@@ -1,0 +1,19 @@
+.animated-image {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.animated-image__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-image {
+    transform: none !important;
+  }
+}

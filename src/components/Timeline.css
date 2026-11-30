@@ -1,0 +1,282 @@
+.timeline {
+  background: linear-gradient(180deg, #eadcc6 0%, #fff8ed 18%, #fff8ed 100%);
+}
+
+.timeline__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 40% 30% at 10% 40%, rgba(100, 27, 46, 0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 35% 25% at 90% 70%, rgba(198, 161, 91, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.timeline__header {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.timeline__rail {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.timeline__line {
+  display: none;
+}
+
+.timeline-card {
+  position: relative;
+  margin-bottom: 1.75rem;
+}
+
+.timeline-card__marker {
+  display: none;
+}
+
+.timeline-card__spotlight {
+  height: 100%;
+}
+
+.timeline-card__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.35rem 1.25rem;
+  border: 1px solid rgba(198, 161, 91, 0.45);
+  background: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  transition:
+    border-color 0.35s var(--ease-lux),
+    box-shadow 0.35s var(--ease-lux);
+}
+
+.timeline-card__rain {
+  opacity: 0.55;
+}
+
+.timeline-card__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-card__icon-wrap--photo {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(58, 16, 31, 0.08);
+}
+
+.timeline-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+@media (min-width: 769px) {
+  .timeline-card--wedding .timeline-card__icon-wrap--photo {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+.timeline-card:hover .timeline-card__body,
+.timeline-card:focus-within .timeline-card__body {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(58, 16, 31, 0.06);
+}
+
+.timeline-card__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.timeline-card__icon {
+  width: 52px;
+  height: auto;
+}
+
+.timeline-card__icon--grand {
+  width: 58px;
+}
+
+.timeline-card__badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  background: var(--maroon);
+  padding: 0.3rem 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.timeline-card__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 3.5vw, 1.85rem);
+  color: var(--maroon);
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+
+.timeline-card__date {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.65rem;
+}
+
+.timeline-card__desc {
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--text);
+  opacity: 0.9;
+}
+
+/* Theme accents */
+.timeline-card--sangeet .timeline-card__body {
+  border-left: 3px solid var(--maroon);
+}
+
+.timeline-card--sangeet .timeline-card__visual {
+  color: var(--maroon);
+}
+
+.timeline-card--mandap .timeline-card__body {
+  border-left: 3px solid var(--gold);
+}
+
+.timeline-card--ganesh .timeline-card__body {
+  border-left: 3px solid var(--saffron);
+  background: linear-gradient(135deg, rgba(255, 248, 237, 0.9), rgba(232, 184, 74, 0.08));
+}
+
+.timeline-card--ganesh .timeline-card__visual {
+  color: var(--saffron);
+}
+
+.timeline-card--haldi .timeline-card__body {
+  border-left: 3px solid var(--turmeric);
+  background: linear-gradient(135deg, var(--haldi-bg), rgba(232, 184, 74, 0.12));
+}
+
+.timeline-card--haldi .timeline-card__visual {
+  color: var(--turmeric);
+}
+
+.timeline-card--haldi .timeline-card__name {
+  color: #8a5a12;
+}
+
+.timeline-card--wedding .timeline-card__body {
+  border: 1.5px solid var(--gold);
+  border-left: 3px solid var(--burgundy);
+  background:
+    linear-gradient(145deg, rgba(100, 27, 46, 0.04), rgba(255, 255, 255, 0.7)),
+    rgba(255, 248, 237, 0.95);
+  padding: 1.6rem 1.4rem;
+}
+
+.timeline-card--wedding .timeline-card__visual {
+  color: var(--burgundy);
+}
+
+.timeline-card--wedding .timeline-card__name {
+  color: var(--burgundy);
+  font-size: clamp(1.65rem, 4vw, 2.1rem);
+}
+
+@media (min-width: 769px) {
+  .timeline__line {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      var(--gold) 8%,
+      var(--gold) 92%,
+      transparent
+    );
+    transform: translateX(-50%);
+  }
+
+  .timeline-card {
+    width: calc(50% - 28px);
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline-card--left {
+    margin-right: auto;
+  }
+
+  .timeline-card--right {
+    margin-left: auto;
+  }
+
+  .timeline-card__marker {
+    display: block;
+    position: absolute;
+    top: 1.75rem;
+    width: 14px;
+    height: 14px;
+    z-index: 2;
+  }
+
+  .timeline-card--left .timeline-card__marker {
+    right: -35px;
+  }
+
+  .timeline-card--right .timeline-card__marker {
+    left: -35px;
+  }
+
+  .timeline-card__dot {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 0 4px rgba(198, 161, 91, 0.15);
+  }
+
+  .timeline-card--wedding .timeline-card__dot {
+    background: var(--maroon);
+    border-color: var(--gold);
+  }
+
+  .timeline-card__body {
+    padding: 1.6rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-card:hover .timeline-card__body {
+    transform: none;
+  }
+}

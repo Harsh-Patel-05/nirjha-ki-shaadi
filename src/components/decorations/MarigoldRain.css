@@ -1,0 +1,49 @@
+.marigold-rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.marigold-rain__bloom {
+  position: absolute;
+  top: -30px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, #f3d27a 0%, #e8b84a 40%, #c6862a 100%);
+  box-shadow: 0 0 0 2px rgba(232, 184, 74, 0.25);
+  animation-name: marigold-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.marigold-rain__bloom::after {
+  content: '';
+  position: absolute;
+  inset: 28%;
+  border-radius: 50%;
+  background: #8a5a12;
+  opacity: 0.55;
+}
+
+@keyframes marigold-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--drift, 12px), 110vh, 0) rotate(420deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marigold-rain {
+    display: none;
+  }
+}

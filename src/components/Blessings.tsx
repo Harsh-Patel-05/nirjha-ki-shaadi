@@ -31,19 +31,6 @@ export function Blessings() {
       <FlowerPetals count={6} />
       <GoldParticles count={8} />
 
-      <AnimatedImage
-        src="./images/wedding-floral-corner.jpg"
-        alt=""
-        variant="float"
-        className="blessings__corner-art blessings__corner-art--left"
-      />
-      <AnimatedImage
-        src="./images/wedding-floral-corner.jpg"
-        alt=""
-        variant="float"
-        className="blessings__corner-art blessings__corner-art--right"
-      />
-
       <div className="section__inner">
         <motion.div
           className="blessings__card"

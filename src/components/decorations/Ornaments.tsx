@@ -43,6 +43,48 @@ export function CornerFlourish({
   )
 }
 
+/** Clean L-bracket corner with a small lotus tip — for page edges */
+export function SimpleCorner({
+  className = '',
+  color = 'currentColor',
+}: OrnamentProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 80 80"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M8 56 V16 C8 10, 10 8, 16 8 H56"
+        stroke={color}
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M8 44 V20 C8 14, 14 8, 20 8 H44"
+        stroke={color}
+        strokeWidth="0.8"
+        opacity="0.55"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <circle cx="8" cy="8" r="2.2" fill={color} />
+      <path
+        d="M28 8 C31 4, 37 4, 40 8 C37 11, 31 11, 28 8Z"
+        fill={color}
+        opacity="0.85"
+      />
+      <path
+        d="M8 28 C4 31, 4 37, 8 40 C11 37, 11 31, 8 28Z"
+        fill={color}
+        opacity="0.85"
+      />
+    </svg>
+  )
+}
+
 export function LotusMotif({
   className = '',
   color = 'currentColor',

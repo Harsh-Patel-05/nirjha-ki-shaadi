@@ -9,63 +9,6 @@
   overflow: hidden;
 }
 
-.hero__toran {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 2;
-  width: min(640px, 90vw);
-  max-height: clamp(110px, 18vh, 170px);
-  transform: translateX(-50%);
-  pointer-events: none;
-  overflow: hidden;
-  mask-image: linear-gradient(180deg, #000 40%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 100%);
-}
-
-.hero__toran-img {
-  width: 100%;
-  max-height: clamp(110px, 18vh, 170px);
-  opacity: 0.85;
-  mix-blend-mode: multiply;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.hero__corner-art {
-  position: absolute;
-  width: clamp(72px, 16vw, 140px);
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.72;
-  mix-blend-mode: multiply;
-}
-
-.hero__corner-art--tl {
-  top: 8%;
-  left: 2%;
-}
-
-.hero__corner-art--tr {
-  top: 8%;
-  right: 2%;
-}
-
-.hero__corner-art--tr .animated-image__img {
-  transform: scaleX(-1);
-}
-
-@media (max-width: 480px) {
-  .hero__corner-art {
-    width: 64px;
-    opacity: 0.55;
-  }
-
-  .hero__toran {
-    width: min(520px, 100vw);
-  }
-}
-
 .hero__atmosphere {
   position: absolute;
   inset: 0;
@@ -183,22 +126,6 @@
 
 .hero__sparkles {
   z-index: 1;
-}
-
-.hero__diya {
-  position: absolute;
-  bottom: clamp(4.5rem, 12vh, 7rem);
-  width: clamp(36px, 7vw, 52px);
-  z-index: 2;
-  opacity: 0.9;
-}
-
-.hero__diya--left {
-  left: clamp(1rem, 8vw, 5rem);
-}
-
-.hero__diya--right {
-  right: clamp(1rem, 8vw, 5rem);
 }
 
 .hero__corner {

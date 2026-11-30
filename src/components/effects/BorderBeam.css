@@ -23,7 +23,8 @@
   offset-path: rect(0 auto auto 0 round 0px);
   animation: border-beam-travel var(--beam-duration, 8s) linear infinite;
   animation-delay: var(--beam-delay, 0s);
-  opacity: 0.85;
+  opacity: 0.45;
+  filter: blur(6px);
 }
 
 @keyframes border-beam-travel {

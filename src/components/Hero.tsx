@@ -1,10 +1,8 @@
 import { motion } from 'motion/react'
 import { ChevronDown } from 'lucide-react'
-import { DiyaGlow } from './decorations/DiyaGlow'
 import { FlowerPetals } from './decorations/FlowerPetals'
 import { GoldParticles } from './decorations/GoldParticles'
 import { SparkleBurst } from './decorations/SparkleBurst'
-import { AnimatedImage } from './effects/AnimatedImage'
 import { BorderBeam } from './effects/BorderBeam'
 import { ScrollFloat } from './effects/ScrollFloat'
 import { ShinyText } from './effects/ShinyText'
@@ -44,46 +42,9 @@ export function Hero({ ready = false }: Props) {
     <header className="hero" id="top">
       <div className="hero__atmosphere" aria-hidden="true" />
 
-      {play && (
-        <motion.div
-          className="hero__toran"
-          aria-hidden="true"
-          initial={reduced ? false : { opacity: 0, y: -18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: base, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <AnimatedImage
-            src="/images/wedding-toran.jpg"
-            alt=""
-            variant="sway"
-            loading="eager"
-            className="hero__toran-img"
-          />
-        </motion.div>
-      )}
-
       <ScrollFloat speed={20} className="hero__arch-wrap">
         <div className="hero__arch" aria-hidden="true" />
       </ScrollFloat>
-
-      {play && (
-        <>
-          <AnimatedImage
-            src="/images/wedding-floral-corner.jpg"
-            alt=""
-            variant="float"
-            className="hero__corner-art hero__corner-art--tl"
-            loading="eager"
-          />
-          <AnimatedImage
-            src="/images/wedding-floral-corner.jpg"
-            alt=""
-            variant="float"
-            className="hero__corner-art hero__corner-art--tr"
-            loading="eager"
-          />
-        </>
-      )}
 
       <div className="hero__mandala hero__mandala--left" aria-hidden="true">
         <MandalaRing color="#C6A15B" />
@@ -114,25 +75,6 @@ export function Hero({ ready = false }: Props) {
           <GoldParticles count={12} />
         </>
       )}
-
-      <motion.div
-        className="hero__diya hero__diya--left"
-        aria-hidden="true"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: play ? 1 : 0 }}
-        transition={{ delay: play ? base + 0.9 : 0, duration: 0.7 }}
-      >
-        <DiyaGlow />
-      </motion.div>
-      <motion.div
-        className="hero__diya hero__diya--right"
-        aria-hidden="true"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: play ? 1 : 0 }}
-        transition={{ delay: play ? base + 1 : 0, duration: 0.7 }}
-      >
-        <DiyaGlow />
-      </motion.div>
 
       <motion.div
         className="hero__frame"
@@ -169,11 +111,11 @@ export function Hero({ ready = false }: Props) {
           </svg>
           {play && (
             <BorderBeam
-              size={70}
-              duration={11}
+              size={42}
+              duration={14}
               delay={0.2}
-              colorFrom="#E5CD91"
-              colorTo="#C6A15B"
+              colorFrom="rgba(229, 205, 145, 0.55)"
+              colorTo="rgba(198, 161, 91, 0.15)"
             />
           )}
           <CornerFlourish className="hero__corner hero__corner--tl" color="#C6A15B" />

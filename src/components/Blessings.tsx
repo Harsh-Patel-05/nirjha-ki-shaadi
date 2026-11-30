@@ -28,8 +28,8 @@ export function Blessings() {
       aria-labelledby="blessings-heading"
     >
       <div className="blessings__bg" aria-hidden="true" />
-      <FlowerPetals count={12} />
-      <GoldParticles count={16} />
+      <FlowerPetals count={6} />
+      <GoldParticles count={8} />
 
       <AnimatedImage
         src="./images/wedding-floral-corner.jpg"

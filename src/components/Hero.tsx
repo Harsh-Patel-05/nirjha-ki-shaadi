@@ -16,156 +16,129 @@ import {
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import './Hero.css'
 
-export function Hero() {
+type Props = {
+  ready?: boolean
+}
+
+export function Hero({ ready = false }: Props) {
   const reduced = useReducedMotion()
-  const base = reduced ? 0 : 1.7
+  const play = reduced || ready
+  const base = reduced ? 0 : 0.12
 
   const fadeUp = (delay: number) =>
-    reduced
-      ? { initial: false, animate: { opacity: 1 } }
-      : {
-          initial: { opacity: 0, y: 28 },
-          animate: { opacity: 1, y: 0 },
-          transition: {
-            duration: 1,
-            delay: base + delay,
-            ease: [0.22, 1, 0.36, 1] as const,
-          },
-        }
+    !play
+      ? { initial: { opacity: 0 }, animate: { opacity: 0 } }
+      : reduced
+        ? { initial: false, animate: { opacity: 1 } }
+        : {
+            initial: { opacity: 0, y: 24 },
+            animate: { opacity: 1, y: 0 },
+            transition: {
+              duration: 0.9,
+              delay: base + delay,
+              ease: [0.22, 1, 0.36, 1] as const,
+            },
+          }
 
   return (
     <header className="hero" id="top">
       <div className="hero__atmosphere" aria-hidden="true" />
 
-      <motion.div
-        className="hero__toran"
-        aria-hidden="true"
-        initial={reduced ? false : { opacity: 0, y: -24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2, delay: base, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <AnimatedImage
-          src="./images/wedding-toran.jpg"
-          alt=""
-          variant="sway"
-          loading="eager"
-          className="hero__toran-img"
-        />
-      </motion.div>
-
-      <ScrollFloat speed={28} className="hero__arch-wrap">
+      {play && (
         <motion.div
-          className="hero__arch"
+          className="hero__toran"
           aria-hidden="true"
-          initial={reduced ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.8, delay: base, ease: [0.22, 1, 0.36, 1] }}
-        />
+          initial={reduced ? false : { opacity: 0, y: -18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: base, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <AnimatedImage
+            src="/images/wedding-toran.jpg"
+            alt=""
+            variant="sway"
+            loading="eager"
+            className="hero__toran-img"
+          />
+        </motion.div>
+      )}
+
+      <ScrollFloat speed={20} className="hero__arch-wrap">
+        <div className="hero__arch" aria-hidden="true" />
       </ScrollFloat>
 
-      <AnimatedImage
-        src="./images/wedding-floral-corner.jpg"
-        alt=""
-        variant="float"
-        className="hero__corner-art hero__corner-art--tl"
-        loading="eager"
-      />
-      <AnimatedImage
-        src="./images/wedding-floral-corner.jpg"
-        alt=""
-        variant="float"
-        className="hero__corner-art hero__corner-art--tr"
-        loading="eager"
-      />
-      <AnimatedImage
-        src="./images/wedding-floral-corner.jpg"
-        alt=""
-        variant="float"
-        className="hero__corner-art hero__corner-art--bl"
-        loading="eager"
-      />
-      <AnimatedImage
-        src="./images/wedding-floral-corner.jpg"
-        alt=""
-        variant="float"
-        className="hero__corner-art hero__corner-art--br"
-        loading="eager"
-      />
+      {play && (
+        <>
+          <AnimatedImage
+            src="/images/wedding-floral-corner.jpg"
+            alt=""
+            variant="float"
+            className="hero__corner-art hero__corner-art--tl"
+            loading="eager"
+          />
+          <AnimatedImage
+            src="/images/wedding-floral-corner.jpg"
+            alt=""
+            variant="float"
+            className="hero__corner-art hero__corner-art--tr"
+            loading="eager"
+          />
+        </>
+      )}
 
-      <motion.div
-        className="hero__mandala hero__mandala--left"
-        aria-hidden="true"
-        animate={reduced ? undefined : { rotate: 360 }}
-        transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
-      >
+      <div className="hero__mandala hero__mandala--left" aria-hidden="true">
         <MandalaRing color="#C6A15B" />
-      </motion.div>
-      <motion.div
-        className="hero__mandala hero__mandala--right"
-        aria-hidden="true"
-        animate={reduced ? undefined : { rotate: -360 }}
-        transition={{ duration: 95, repeat: Infinity, ease: 'linear' }}
-      >
+      </div>
+      <div className="hero__mandala hero__mandala--right" aria-hidden="true">
         <MandalaRing color="#C6A15B" />
-      </motion.div>
+      </div>
 
-      <motion.div
-        className="hero__hang hero__hang--left"
-        aria-hidden="true"
-        animate={
-          reduced ? undefined : { rotate: [-2.5, 2.5, -2.5], y: [0, 4, 0] }
-        }
-        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <HangingFloral color="#C6A15B" />
-      </motion.div>
-      <motion.div
-        className="hero__hang hero__hang--right"
-        aria-hidden="true"
-        animate={
-          reduced ? undefined : { rotate: [2.5, -2.5, 2.5], y: [0, 5, 0] }
-        }
-        transition={{
-          duration: 5.2,
-          repeat: Infinity,
-          ease: 'easeInOut',
-          delay: 0.4,
-        }}
-      >
-        <HangingFloral color="#C6A15B" />
-      </motion.div>
-
-      <FlowerPetals count={22} />
-      <GoldParticles count={28} />
+      {play && (
+        <>
+          <motion.div
+            className="hero__hang hero__hang--left"
+            aria-hidden="true"
+            animate={reduced ? undefined : { rotate: [-2, 2, -2], y: [0, 3, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <HangingFloral color="#C6A15B" />
+          </motion.div>
+          <motion.div
+            className="hero__hang hero__hang--right"
+            aria-hidden="true"
+            animate={reduced ? undefined : { rotate: [2, -2, 2], y: [0, 4, 0] }}
+            transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
+          >
+            <HangingFloral color="#C6A15B" />
+          </motion.div>
+          <FlowerPetals count={10} />
+          <GoldParticles count={12} />
+        </>
+      )}
 
       <motion.div
         className="hero__diya hero__diya--left"
         aria-hidden="true"
-        initial={reduced ? false : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: base + 1.4, duration: 0.9 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: play ? 1 : 0 }}
+        transition={{ delay: play ? base + 0.9 : 0, duration: 0.7 }}
       >
         <DiyaGlow />
       </motion.div>
       <motion.div
         className="hero__diya hero__diya--right"
         aria-hidden="true"
-        initial={reduced ? false : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: base + 1.55, duration: 0.9 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: play ? 1 : 0 }}
+        transition={{ delay: play ? base + 1 : 0, duration: 0.7 }}
       >
         <DiyaGlow />
       </motion.div>
 
       <motion.div
         className="hero__frame"
-        initial={reduced ? false : { opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{
-          duration: 1.4,
-          delay: base,
-          ease: [0.22, 1, 0.36, 1],
-        }}
+        initial={reduced ? false : { opacity: 0, scale: 0.96 }}
+        animate={play ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
+        transition={{ duration: 1.1, delay: base, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="hero__frame-border" aria-hidden="true">
           <svg
@@ -182,38 +155,46 @@ export function Hero() {
               stroke="#C6A15B"
               strokeWidth="0.4"
               initial={reduced ? false : { pathLength: 0, opacity: 0.3 }}
-              animate={{ pathLength: 1, opacity: 0.85 }}
+              animate={
+                play
+                  ? { pathLength: 1, opacity: 0.85 }
+                  : { pathLength: 0, opacity: 0.3 }
+              }
               transition={{
-                duration: 2.2,
-                delay: base + 0.15,
+                duration: 1.6,
+                delay: base + 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
             />
           </svg>
-          <BorderBeam size={90} duration={9} delay={0.4} />
+          {play && (
+            <BorderBeam
+              size={70}
+              duration={11}
+              delay={0.2}
+              colorFrom="#E5CD91"
+              colorTo="#C6A15B"
+            />
+          )}
           <CornerFlourish className="hero__corner hero__corner--tl" color="#C6A15B" />
           <CornerFlourish className="hero__corner hero__corner--tr" color="#C6A15B" />
           <CornerFlourish className="hero__corner hero__corner--bl" color="#C6A15B" />
           <CornerFlourish className="hero__corner hero__corner--br" color="#C6A15B" />
-          <SparkleBurst count={12} className="hero__sparkles" />
+          {play && <SparkleBurst count={8} className="hero__sparkles" />}
         </div>
 
         <div className="hero__content">
-          <motion.p className="hero__eyebrow" {...fadeUp(0.2)}>
+          <motion.p className="hero__eyebrow" {...fadeUp(0.15)}>
             <ShinyText>Together with their families</ShinyText>
           </motion.p>
 
           <motion.h1
             className="hero__title"
-            initial={
-              reduced
-                ? false
-                : { opacity: 0, y: 24, letterSpacing: '0.12em' }
-            }
-            animate={{ opacity: 1, y: 0, letterSpacing: '0.04em' }}
+            initial={reduced ? false : { opacity: 0, y: 20 }}
+            animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{
-              duration: 1.15,
-              delay: base + 0.4,
+              duration: 1,
+              delay: base + 0.28,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
@@ -222,19 +203,17 @@ export function Hero() {
 
           <motion.div
             className="hero__names"
-            initial={reduced ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: base + 0.7 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: play ? 1 : 0 }}
+            transition={{ duration: 0.6, delay: base + 0.45 }}
           >
             <motion.span
               className="script-name hero__bride"
-              initial={
-                reduced ? false : { opacity: 0, x: -30, filter: 'blur(6px)' }
-              }
-              animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+              initial={reduced ? false : { opacity: 0, x: -20 }}
+              animate={play ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
               transition={{
-                duration: 1.1,
-                delay: base + 0.85,
+                duration: 0.9,
+                delay: base + 0.55,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
@@ -242,28 +221,19 @@ export function Hero() {
             </motion.span>
             <motion.span
               className="hero__ampersand"
-              initial={
-                reduced ? false : { opacity: 0, scale: 0.4, rotate: -20 }
-              }
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: base + 1.05,
-                type: 'spring',
-                stiffness: 120,
-              }}
+              initial={reduced ? false : { opacity: 0, scale: 0.6 }}
+              animate={play ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
+              transition={{ duration: 0.6, delay: base + 0.7 }}
             >
               &
             </motion.span>
             <motion.span
               className="script-name hero__groom"
-              initial={
-                reduced ? false : { opacity: 0, x: 30, filter: 'blur(6px)' }
-              }
-              animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+              initial={reduced ? false : { opacity: 0, x: 20 }}
+              animate={play ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
               transition={{
-                duration: 1.1,
-                delay: base + 0.95,
+                duration: 0.9,
+                delay: base + 0.62,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
@@ -271,11 +241,11 @@ export function Hero() {
             </motion.span>
           </motion.div>
 
-          <motion.p className="hero__invite" {...fadeUp(1.15)}>
+          <motion.p className="hero__invite" {...fadeUp(0.85)}>
             Invite you to celebrate their wedding
           </motion.p>
 
-          <motion.div className="hero__date-block" {...fadeUp(1.35)}>
+          <motion.div className="hero__date-block" {...fadeUp(1)}>
             <span className="hero__date-rule" aria-hidden="true" />
             <time className="hero__date" dateTime="2027-02-21">
               21 February 2027
@@ -289,9 +259,9 @@ export function Hero() {
         href="#introduction"
         className="hero__scroll"
         aria-label="Scroll to explore the invitation"
-        initial={reduced ? false : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: base + 1.9, duration: 0.8 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: play ? 1 : 0 }}
+        transition={{ delay: base + 1.25, duration: 0.7 }}
       >
         <span>Scroll to Explore</span>
         <ChevronDown className="hero__scroll-icon" size={18} strokeWidth={1.5} />

@@ -95,6 +95,12 @@ a {
   position: relative;
   padding: var(--section-pad) 1.5rem;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+
+#top.hero {
+  content-visibility: visible;
 }
 
 .section__inner {

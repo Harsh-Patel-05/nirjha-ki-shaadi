@@ -1,7 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { GoldParticles } from './decorations/GoldParticles'
 import { OrnamentDivider } from './decorations/Ornaments'
-import { BorderBeam } from './effects/BorderBeam'
 import { ShinyText } from './effects/ShinyText'
 import { SparkleBurst } from './decorations/SparkleBurst'
 import { useCountdown } from '../hooks/useCountdown'
@@ -32,7 +31,6 @@ function DigitBox({
       transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="countdown__box" aria-hidden="true">
-        <BorderBeam size={40} duration={6} delay={delay} />
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={display}
@@ -64,7 +62,7 @@ export function Countdown() {
       aria-labelledby="countdown-heading"
     >
       <div className="countdown__glow" aria-hidden="true" />
-      <GoldParticles count={14} />
+      <GoldParticles count={6} />
 
       <div className="section__inner countdown__inner">
         <motion.div

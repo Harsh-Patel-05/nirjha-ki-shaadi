@@ -25,7 +25,7 @@ export function Couple() {
       aria-labelledby="couple-heading"
     >
       <div className="couple__atmosphere" aria-hidden="true" />
-      <FlowerPetals count={10} className="couple__petals" />
+      <FlowerPetals count={5} className="couple__petals" />
 
       <motion.div
         className="couple__feather couple__feather--left"

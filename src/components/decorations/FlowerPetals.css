@@ -16,12 +16,10 @@
     #c6a15b 45%,
     #e5cd91 100%
   );
-  box-shadow: 0 0 6px rgba(198, 161, 91, 0.25);
   transform: rotate(var(--start-rotate, 0deg));
   animation-name: petal-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  will-change: transform, opacity;
 }
 
 @keyframes petal-fall {

@@ -6,19 +6,21 @@ import { useReducedMotion } from '../hooks/useReducedMotion'
 
 type Props = {
   children: ReactNode
+  enabled?: boolean
 }
 
-export function SmoothScroll({ children }: Props) {
+export function SmoothScroll({ children, enabled = true }: Props) {
   const reduced = useReducedMotion()
 
   useEffect(() => {
-    if (reduced) return
+    if (reduced || !enabled) return
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 0.95,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       autoRaf: false,
+      touchMultiplier: 1.4,
     })
 
     lenis.on('scroll', ScrollTrigger.update)
@@ -36,15 +38,15 @@ export function SmoothScroll({ children }: Props) {
     }
 
     window.addEventListener('resize', onResize)
-    requestAnimationFrame(() => ScrollTrigger.refresh())
+    const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 100)
 
     return () => {
+      window.clearTimeout(refreshId)
       window.removeEventListener('resize', onResize)
       gsap.ticker.remove(tick)
       lenis.destroy()
-      ScrollTrigger.getAll().forEach((t) => t.kill())
     }
-  }, [reduced])
+  }, [reduced, enabled])
 
   return <>{children}</>
 }
